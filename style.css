@@ -1,0 +1,117 @@
+:root {
+    --bg: #f5f2ed;
+    --card: #ffffff;
+    --brown: #5d4037;
+    --tan: #d7ccc8;
+    --accent: #8d6e63;
+    --text: #3e2723;
+    --shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.dark-mode {
+    --bg: #1a1a1a;
+    --card: #2d2d2d;
+    --text: #f5f2ed;
+    --brown: #d7ccc8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { background: var(--bg); color: var(--text); transition: 0.3s; }
+
+/* Navbar */
+.navbar { background: var(--card); padding: 1rem 2rem; border-bottom: 1px solid var(--tan); position: sticky; top: 0; z-index: 100; }
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; color: var(--brown); }
+
+/* Dashboard Layout */
+.dashboard-wrapper { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+
+/* Top Row Stats */
+.stats-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+
+/* Main Grid: 3 Columns */
+.main-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; align-items: start; }
+
+.widget { background: var(--card); border-radius: 15px; padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.02); }
+
+.column-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.scroll-area { max-height: 450px; overflow-y: auto; padding-right: 5px; }
+
+/* Task Cards */
+/* Improved Task Card Layout */
+.task-card {
+    background: #fdfaf7; /* Matches card background */
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;           /* Uses flexbox for horizontal alignment */
+    align-items: center;     /* Centers items vertically */
+    gap: 15px;               /* Space between checkbox and text */
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateX(5px);
+}
+
+/* Slim & Clean Checkbox */
+.task-card input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--brown); /* Makes it brown instead of blue */
+    flex-shrink: 0;            /* Prevents checkbox from squishing */
+    border: 1px solid var(--tan);
+}
+
+/* Task Text Container */
+.task-info {
+    flex: 1;                  /* This pushes the trash icon to the far right */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.task-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.task-meta {
+    font-size: 0.75rem;
+    color: #8d6e63;
+    margin-top: 2px;
+}
+
+/* Trash Icon Button */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #bc9b8b;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #d32f2f;
+}
+/* Responsive */
+@media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
+
+/* Buttons & UI */
+.primary-btn { background: var(--brown); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; }
+.submit-btn { width: 100%; margin-top: 1rem; padding: 1rem; background: var(--brown); color: white; border: none; border-radius: 8px; cursor: pointer; }
+input, select { padding: 0.8rem; border-radius: 8px; border: 1px solid var(--tan); margin-top: 5px; width: 100%; }
+.hidden { display: none; }
+
+/* Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 1000; }
+.modal-content { background: var(--card); width: 90%; max-width: 500px; margin: 10vh auto; padding: 2rem; border-radius: 15px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }

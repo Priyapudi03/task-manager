@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTasks | Student Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-check-double"></i>
+                <span>Aura<strong>Tasks</strong></span>
+            </div>
+            <div class="nav-right">
+                <span id="nav-date"></span>
+                <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+                <button id="open-modal-btn" class="primary-btn">+ New Task</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-wrapper">
+        <!-- Top Stats Row -->
+        <div class="stats-grid">
+            <div class="widget progress-card">
+                <div class="progress-info">
+                    <h3>Task Progress</h3>
+                    <p><span id="done-count">0</span> of <span id="total-count">0</span> completed</p>
+                    <div class="progress-bar"><div id="progress-fill"></div></div>
+                </div>
+                <h2 id="percent-text">0%</h2>
+            </div>
+
+            <div class="widget quote-card">
+                <i class="fas fa-quote-left"></i>
+                <p id="quote-display">"The secret of getting ahead is getting started."</p>
+                <small id="quote-author">- Mark Twain</small>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="main-grid">
+            <!-- Column 1: Today's Tasks -->
+            <section class="widget column">
+                <div class="column-header">
+                    <h3><i class="fas fa-list-ul"></i> Schedule</h3>
+                    <input type="date" id="date-filter">
+                </div>
+                <div id="task-list" class="scroll-area"></div>
+            </section>
+
+            <!-- Column 2: Priorities & Reminders -->
+            <div class="side-column">
+                <section class="widget mini-column">
+                    <h3><i class="fas fa-exclamation-triangle"></i> High Priority</h3>
+                    <div id="priority-list" class="scroll-area"></div>
+                </section>
+
+                <section class="widget mini-column">
+                    <h3><i class="fas fa-bell"></i> Reminders</h3>
+                    <div id="reminder-list" class="scroll-area"></div>
+                </section>
+            </div>
+
+            <!-- Column 3: Recurring -->
+            <section class="widget column">
+                <h3><i class="fas fa-sync-alt"></i> Recurring Tasks</h3>
+                <div id="recurring-list" class="scroll-area"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Task</h2>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="task-form">
+                <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                
+                <div class="form-row">
+                    <select id="task-priority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+                    <select id="task-repeat">
+                        <option value="none">One-time</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+
+                <div id="date-group">
+                    <label>Date</label>
+                    <input type="date" id="task-date">
+                </div>
+
+                <div id="day-group" class="hidden">
+                    <label>Day of Week</label>
+                    <select id="task-day">
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Reminder Time</label>
+                        <input type="time" id="task-time" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
